@@ -1,5 +1,5 @@
 // 更新 app 時把版本號加一，手機下次打開就會換成新版
-const V = 'lift-v5';
+const V = 'lift-v6';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

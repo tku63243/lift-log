@@ -48,7 +48,7 @@ h2{font:700 22px/1.2 var(--num);margin:0}
 .pr{background:var(--red);color:#fff;border-radius:6px;padding:0 7px;font-weight:800}
 
 /* header */
-.top{padding-top:var(--sat);position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);transition:box-shadow .25s}
+.top{padding-top:var(--sat);position:sticky;top:0;z-index:10;background:var(--bg);transition:box-shadow .25s}
 .top.compact{box-shadow:0 1px 0 var(--line)}
 body.adding .top{display:none}
 .top .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding-block:4px 10px;transition:min-height .25s,padding .25s}
@@ -863,6 +863,8 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 addEventListener('pagehide',()=>flushInfo());
 
 /* ---------- tabs ---------- */
+function fitH(){try{const sw=screen.width,sh=screen.height,por=innerHeight>=innerWidth;const full=por?Math.max(sw,sh):Math.min(sw,sh);document.body.style.minHeight=(Math.max(innerHeight,full)+1)+'px'}catch(x){}}
+fitH();addEventListener('resize',fitH);addEventListener('orientationchange',()=>setTimeout(fitH,300));
 function showTab(t){
   tab=t;if(t!=='prog'&&buddyPower)setPower(null);
   for(const x of document.querySelectorAll('nav .tab'))x.setAttribute('aria-current',x.dataset.tab===t);
